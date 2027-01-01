@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SubWaySurfer/SubWaySurfer.vcxproj" />
+  <Project Path="SubWaySurfer/SubWaySurfer.vcxproj" Id="33687705-a409-4926-8c6b-c310958bccfe" />
 </Solution>

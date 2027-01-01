@@ -5,7 +5,10 @@
 #define IMM2D_WINDOW_TITLE "Subway Dall'Alto"
 #include "immediate2d.h"
 
-float vel, strada;
+const int PY = 470;                     // il giocatore sta sempre qui, si muove il resto
+
+int corsia;
+float gx, vel, strada;
 
 
 void nuovaPartita();
@@ -13,6 +16,7 @@ void comandi(char t);
 void aggiorna();
 void disegnaTutto();
 void disegnaSfondo();
+void disegnaGiocatore();
 int centro(int c) { return 80 + c * 100; }
 
 // ---------- RUN ----------
@@ -33,16 +37,22 @@ void run() {
 
 
 void nuovaPartita() {
-	vel = 3.2f; strada = 0;
+	corsia = 1; gx = 180; vel = 3.2f; strada = 0;
 }
 
 void comandi(char t) {
 	if (t == 'r') nuovaPartita();
+
+	int nuova = corsia;
+	if ((t == 'a' || t == Left) && corsia > 0) nuova--;
+	if ((t == 'd' || t == Right) && corsia < 2) nuova++;
+	corsia = nuova;
 }
 
 void aggiorna() {
 	if (vel < 8) vel += 0.0007f;
 	strada += vel;
+	gx += (centro(corsia) - gx) * 0.3f;
 }
 
 // ---------- DISEGNO ----------
@@ -60,7 +70,19 @@ void disegnaSfondo() {
 	DrawRectangle(332, 0, 28, 600, MakeColor(24, 26, 36));
 }
 
+void disegnaGiocatore() {
+	int x = int(gx), r = 14;
+	int o = 4;
+	DrawCircle(x + o, PY + o, 14, MakeColor(0, 0, 0, 120));
+	int passo = int(strada / 12) % 2 ? 6 : -6;
+	DrawCircle(x - 7, PY + passo + r / 2, r / 3, Black);
+	DrawCircle(x + 7, PY - passo + r / 2, r / 3, Black);
+	DrawCircle(x, PY, r, MakeColor(40, 220, 110), Black);
+	DrawCircle(x, PY - 3, r / 2, MakeColor(255, 200, 160), Black);
+}
+
 void disegnaTutto() {
 	disegnaSfondo();
+	disegnaGiocatore();
 }
 
